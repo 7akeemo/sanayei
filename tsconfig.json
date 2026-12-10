@@ -1,0 +1,42 @@
+{
+  // tsconfig.json — إعدادات TypeScript للسيرفر بس (الفرونت إند لسه JavaScript)
+  //
+  // التحويل تدريجي: دلوقتي اتحوّل للـ TypeScript ملفات السيرفر الصغيرة
+  // المعزولة بس (types.ts و db.ts و otp.ts و email.ts)، وملف server.js
+  // لسه JavaScript — عشان كده include مقتصر على server/ و allowJs = false
+  // (server.js مش بيتفحص دلوقتي، وهيتحوّل في الخطوة الجاية).
+  "compilerOptions": {
+    // الهدف: JavaScript حديث (Node.js 20+ بيدعم ES2022 بالكامل)
+    "target": "ES2022",
+    // نظام الوحدات: NodeNext — مناسب لمشروع ESM ("type": "module" في package.json)،
+    // وبيفرض إن الاستيرادات النسبية تتكتب بامتداد .js حتى لو الملف الأصلي .ts
+    // (مثال: import { loadDB } from './db.js' — و TypeScript بيفهم إن المقصود db.ts)
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    // أقصى دقة في فحص الأنواع — أي خطأ نوع بيظهر وقت التطوير مش وقت التشغيل
+    "strict": true,
+    // مجلد الإخراج لو عملت npm run build:server (بيحوّل ملفات .ts لـ .js جاهزة للتشغيل)
+    "outDir": "server-dist",
+    // مجلد الجذر اللي بيتقاس منه مسار الملفات المُخرَجة
+    "rootDir": "server",
+    // أنواع Node.js (process و fs و path...) — بتتثبّت من حزمة ‎@types/node
+    "types": ["node"],
+    // توليد ملفات تعريف الأنواع (.d.ts) جنب ملفات الـ .js المُخرَجة
+    "declaration": true,
+    // خريطة المصدر: بتسهّل تتبّع أي خطأ في الملفات المُخرَجة للملف الأصلي .ts
+    "sourceMap": true,
+    // ملفات JavaScript مش بتتفحص (server.js لسه JS وهيتحوّل بعدين)
+    "allowJs": false,
+    "checkJs": false,
+    // ممنوع استيراد مكتبة كلها افتراضيًا لو مفيهاش تصدير افتراضي
+    "esModuleInterop": true,
+    // الأكواد اللي بتتولد وقت التشغيل للأنواع المستوردة بس
+    "forceConsistentCasingInFileNames": true,
+    // ارفض أي ملف فاضي من غير أي استيراد/تصدير (عشان كل ملف يبقى وحدة مستقلة)
+    "skipLibCheck": true
+  },
+  // التحويل مقتصر على مجلد السيرفر — الفرونت إند (src/) برّه دلوقتي
+  "include": ["server"],
+  // استبعد الملفات المُخرَجة ومجلد الاعتماديات وملف البيانات
+  "exclude": ["node_modules", "server-dist", "server/uploads"]
+}

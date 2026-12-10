@@ -1,0 +1,48 @@
+# Dockerfile.frontend — صورة الفرونت إند (React) لمشروع «صَنايعي»
+# ============================================================
+# بناء على مرحلتين (multi-stage):
+#   المرحلة 1 (build): صورة Node بتبني المشروع (npm run build) وبتطلع مجلد dist/
+#   المرحلة 2 (التشغيل): صورة nginx خفيفة بتخدم ملفات dist/ الجاهزة بس.
+# النتيجة: الصورة النهائية مفيهاش Node ولا كود المصدر ولا node_modules —
+# أصغر وأسرع وأأمن. بتتبنى من جذر المشروع:
+#   docker build -f Dockerfile.frontend -t sanayei-frontend .
+# أو عن طريق docker-compose.yml (الطريقة المفضلة — شوف الملف ده).
+# ============================================================
+
+# ---------- المرحلة 1: البناء ----------
+# صورة Node.js خفيفة (Alpine) — بنبني بيها بس، ومش بتروح للصورة النهائية
+FROM node:20-alpine AS build
+
+# مجلد الشغل جوه الحاوية
+WORKDIR /app
+
+# انسخ ملفي الاعتماديات الأول (عشان طبقة التثبيت تتخزّن cache)
+COPY package.json package-lock.json ./
+
+# ثبّت كل الاعتماديات (بما فيها أدوات التطوير زي Vite — محتاجينها للبناء)
+RUN npm ci
+
+# انسخ الملفات اللي Vite محتاجها للبناء:
+# index.html (نقطة الدخول) و vite.config.js (الإعدادات) ومجلد src/ (كود React)
+COPY index.html vite.config.js ./
+COPY src/ ./src/
+
+# ابنِ المشروع — الناتج مجلد dist/ فيه HTML و CSS و JS جاهزين للعرض
+RUN npm run build
+
+# ---------- المرحلة 2: التشغيل بـ nginx ----------
+# صورة nginx خفيفة — وظيفتها الوحيدة تقديم الملفات الجاهزة
+FROM nginx:alpine
+
+# إعدادات nginx بتاعتنا (مكان الإعدادات الافتراضية):
+# بتخدم ملفات dist/، وبتحوّل /api و /uploads للباك إند (شوف nginx.conf)
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# انسخ ناتج البناء بس من المرحلة الأولى — من غير Node ولا كود المصدر
+COPY --from=build /app/dist /usr/share/nginx/html
+
+# المنفذ اللي nginx بيسمع عليه (توثيق بس — النشر الفعلي في docker-compose.yml)
+EXPOSE 80
+
+# شغّل nginx في المقدمة (عشان الحاوية تفضل شغالة)
+CMD ["nginx", "-g", "daemon off;"]

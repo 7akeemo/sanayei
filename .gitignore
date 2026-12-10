@@ -1,0 +1,9 @@
+# مفيش رفع لملفات فيها بيانات حقيقية أو مخرجات بناء
+node_modules/
+dist/
+server-dist/
+.env
+.env.local
+server/uploads/
+*.log
+.DS_Store

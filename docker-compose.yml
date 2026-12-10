@@ -1,0 +1,118 @@
+# docker-compose.yml — تشغيل مشروع «صَنايعي» كاملًا بحاوية واحدة لكل خدمة
+# ============================================================
+# 3 خدمات:
+#   backend  — سيرفر Express على المنفذ 3001 (من Dockerfile.backend)
+#   frontend — موقع React على nginx، بيتنشر على المنفذ 8080 (من Dockerfile.frontend)
+#   mongo    — قاعدة بيانات MongoDB 7 (البيانات في volume مسمّى mongo-data)
+#
+# للتشغيل (من جذر المشروع):
+#   docker compose up --build
+# وبعدها افتح: http://localhost:8080
+#
+# للإيقاف: Ctrl+C ثم: docker compose down
+# (البيانات بتفضل محفوظة — شوف ملحوظة البيانات تحت)
+# ============================================================
+
+services:
+  # ---------- الباك إند (Express) ----------
+  backend:
+    build:
+      context: . # سياق البناء: جذر المشروع (عشان package.json و server/ هناك)
+      dockerfile: Dockerfile.backend
+    container_name: sanayei-backend
+    restart: unless-stopped # لو الحاوية وقفت لأي سبب، شغّلها تاني تلقائيًا
+    ports:
+      - "3001:3001" # الباك إند متاح مباشرة على localhost:3001 (للتجربة والفحص)
+    # --- إعدادات الإيميل (OTP) ---
+    # لو فيه ملف .env في جذر المشروع (منسوخ من .env.example)،
+    # متغيراته بتتبعت للباك إند. ولو مفيش ملف، السيرفر بيشتغل عادي
+    # في «الوضع التجريبي» (الكود بيطبع في شاشة السيرفر) — عشان كده required: false.
+    env_file:
+      - path: .env
+        required: false
+    # --- رابط قاعدة البيانات ---
+    # الباك إند بيتصل بخدمة mongo من نفس الشبكة (اسم الخدمة = اسم الهوست).
+    # لو فيه MONGO_URI في ملف .env، قيمة environment هنا ليها الأولوية
+    # (عشان جوه Docker الرابط الصح هو mongo مش localhost).
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/sanayei
+      # الأمان: القيم دي بتيجي من ملف .env (فوق) — سيبها فاضية في .env للتجربة بس.
+      #   AUTH_SECRET   سر توقيع الجلسات (لازم في أي تشغيل حقيقي)
+      #   ADMIN_EMAIL / ADMIN_PASSWORD   أول سوبر أدمن
+      #   DEMO_OTP=off  و NODE_ENV=production   يقفلوا الكود التجريبي
+      - AUTH_SECRET=${AUTH_SECRET:-}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      - ADMIN_NAME=${ADMIN_NAME:-مدير الموقع}
+      - DEMO_OTP=${DEMO_OTP:-on}
+      - NODE_ENV=${NODE_ENV:-development}
+    # استنى MongoDB يبقى سليم (healthcheck ناجح) قبل ما تشغّل الباك إند،
+    # عشان أول اتصال يلاقي قاعدة البيانات جاهزة (والسيرفر نفسه بيعيد
+    # المحاولة كمان لو الاتصال فشل — شوف connectDB في server/db.ts).
+    depends_on:
+      mongo:
+        condition: service_healthy
+    # --- حفظ الملفات المرفوعة (مهم!) ---
+    # قاعدة البيانات نفسها في volume مسمّى بتاع خدمة mongo (شوف تحت)،
+    # إنما الصور والمستندات المرفوعة ملفات عادية في server/uploads/
+    # على جهازك — والـ bind mount لمجلد server/ كله بيخليها تفضل
+    # محفوظة لو مسحت الحاوية (docker compose down)، وبيخلي أي تعديل
+    # في كود server/ يوصل للحاوية من غير إعادة بناء (بس محتاج
+    # docker compose restart backend عشان Node مش بيعيد التحميل تلقائيًا).
+    volumes:
+      - ./server:/app/server
+    # --- فحص الصحة (healthcheck) ---
+    # كل 30 ثانية، الحاوية بتطلب صفحة /api/craftsmen من نفسها
+    # (مسار عام من غير دخول — بيرجّع قايمة الحرفيين):
+    # لو السيرفر رد، الحاوية «سليمة»؛ ولو فشل 3 مرات ورا بعض تبقى «مريضة».
+    # الفرونت إند بيستنى الباك إند يبقى سليم قبل ما يشتغل (شوف depends_on تحت).
+    # wget موجود أصلًا في صورة node:20-alpine (من BusyBox) — مفيش حاجة تتثبّت.
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:3001/api/craftsmen"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # ---------- قاعدة البيانات (MongoDB 7) ----------
+  mongo:
+    image: mongo:7
+    container_name: sanayei-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017" # متاحة مباشرة على localhost:27017 (للتجربة وأدوات الإدارة)
+    # البيانات بتتحفظ في volume مسمّى mongo-data (شوف آخر الملف) —
+    # فلو مسحت الحاوية (docker compose down) البيانات مبتضيعش.
+    # لمسح البيانات نهائيًا: docker compose down -v
+    volumes:
+      - mongo-data:/data/db
+    # فحص الصحة: mongosh موجود في صورة mongo:7، وأمر ping بيأكد
+    # إن قاعدة البيانات بترد فعلًا (مش بس إن الحاوية شغالة).
+    # الباك إند بيستنى الفحص ده ينجح قبل ما يشتغل (شوف depends_on فوق).
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ---------- الفرونت إند (React + nginx) ----------
+  frontend:
+    build:
+      context: . # سياق البناء: جذر المشروع (عشان package.json و src/ هناك)
+      dockerfile: Dockerfile.frontend
+    container_name: sanayei-frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80" # الموقع بيتنشر على http://localhost:8080
+    # استنى الباك إند يبقى سليم (healthcheck ناجح) قبل ما تشغّل الفرونت إند،
+    # عشان أول طلب /api من المتصفح يلاقي السيرفر جاهز.
+    depends_on:
+      backend:
+        condition: service_healthy
+
+# ---------- الـ volumes المسماة ----------
+volumes:
+  # بيانات MongoDB — بتفضل محفوظة بين التشغيلات (حتى بعد down)،
+  # وبتتمسح بس بـ `docker compose down -v`.
+  mongo-data:

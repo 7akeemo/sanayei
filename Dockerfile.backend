@@ -1,0 +1,40 @@
+# Dockerfile.backend — صورة الباك إند (Express) لمشروع «صَنايعي»
+# ============================================================
+# الصورة دي بتشغّل سيرفر Express (server/server.js) على المنفذ 3001.
+# بتتبنى من جذر المشروع (عشان package.json و package-lock.json هناك):
+#   docker build -f Dockerfile.backend -t sanayei-backend .
+# أو عن طريق docker-compose.yml (الطريقة المفضلة — شوف الملف ده).
+# ============================================================
+
+# صورة Node.js خفيفة (Alpine) — حجمها صغير ومناسبة للإنتاج
+FROM node:20-alpine
+
+# مجلد الشغل جوه الحاوية — كل الأوامر اللي بعد كده بتتنفذ فيه
+WORKDIR /app
+
+# انسخ ملفي الاعتماديات الأول (قبل باقي الكود):
+# كده Docker بيخزّن طبقة التثبيت (cache) ومش بيعيدها كل مرة
+# إلا لو الاعتماديات نفسها اتغيّرت — فالبناء بيبقى أسرع بكتير.
+COPY package.json package-lock.json ./
+
+# ثبّت كل الاعتماديات (بما فيها أدوات التطوير):
+# npm ci بيثبّت بالظبط النسخ المثبتة في package-lock.json (أدق من npm install).
+# ليه مش --omit=dev؟ لأن السيرفر بيستورد ملفات TypeScript (server/db.ts وotp.ts
+# وemail.ts) وNode لوحده مش بيعرف يشغّلها — فبنحتاج أداة tsx (devDependency)
+# عشان تشغّل السيرفر. الصورة أكبر شوية، بس دي الطريقة الصح لحد ما يكتمل
+# تحويل السيرفر كله لـ TypeScript ويتبنى بـ tsc (شوف server.js — خطة التحويل).
+RUN npm ci
+
+# انسخ كود السيرفر كله (server.js و db.ts و email.ts و otp.ts و types.ts)
+# ومعاه ملف البيانات db.json ومجلد uploads/ كنسخة أولية جوه الصورة.
+# ملحوظة: لما تشغّل بـ docker compose، مجلد server/ بتاع جهازك
+# بيتحط مكان المجلد ده (bind mount) — فالبيانات بتفضل على جهازك
+# ومبتضيعش لو الحاوية اتمسحت. شوف docker-compose.yml.
+COPY server/ ./server/
+
+# المنفذ اللي السيرفر بيسمع عليه (توثيق بس — النشر الفعلي في docker-compose.yml)
+EXPOSE 3001
+
+# أمر التشغيل: شغّل السيرفر بـ tsx (مش node العادي)
+# لأن server.js بيستورد ملفات TypeScript (.ts) وNode 20 مش بيعرف يشغّلها.
+CMD ["npx", "tsx", "server/server.js"]
