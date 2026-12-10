@@ -20,7 +20,7 @@ export function homePathFor(user) {
 
 // مين مسموح له يدخل كل مسار. public = أي حد.
 const ROUTE_ACCESS = [
-  { match: (p) => p === '/', roles: ['guest', 'client'] },
+  { match: (p) => p === '/', roles: ['guest', 'client', 'admin'] },
   { match: (p) => p === '/craftsmen' || p.startsWith('/craftsmen/'), roles: ['guest', 'client'] },
   { match: (p) => p === '/book' || p.startsWith('/book/'), roles: ['client'] },
   { match: (p) => p === '/my-requests', roles: ['client'] },
@@ -64,6 +64,7 @@ export function navLinksFor(user) {
   }
   if (role === 'admin') {
     return [
+      { to: '/', labelKey: 'nav.home', exact: true },
       { to: '/admin', labelKey: 'admin.title', exact: true },
       { to: '/faq', labelKey: 'nav.faq' },
     ]

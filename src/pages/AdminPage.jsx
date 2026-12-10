@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import Stars from '../components/Stars.jsx'
 import * as api from '../lib/api.js'
 import { formatDate } from '../lib/helpers.js'
@@ -26,6 +27,7 @@ function pendingFirst(list) {
 export default function AdminPage({ user }) {
   const { lang, t } = useLang()
 
+  const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState('verifications')
   const [isLoading, setIsLoading] = useState(false)
   const [pageError, setPageError] = useState('')
@@ -498,7 +500,13 @@ export default function AdminPage({ user }) {
     return t('dash.verificationNone')
   }
 
-  const tabButtons = tabList.map((item) => (
+  const homeButton = (
+    <button key="home" className="admin-home-link" onClick={() => navigate('/')}>
+      {t('nav.home')}
+    </button>
+  )
+
+  const tabButtons = [homeButton].concat(tabList.map((item) => (
     <button
       key={item.id}
       className={activeTab === item.id ? 'active' : ''}
@@ -506,7 +514,7 @@ export default function AdminPage({ user }) {
     >
       {item.label}
     </button>
-  ))
+  )))
 
   const verificationCards = verificationList.map((c) => (
     <article key={c.id} className="request-card">
