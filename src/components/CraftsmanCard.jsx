@@ -3,9 +3,11 @@ import Stars from './Stars.jsx'
 import { CheckIcon, HeartIcon, TradeIcon } from './icons.jsx'
 import { tradeName } from '../data/trades.js'
 import { useLang } from '../LanguageContext.jsx'
+import { roleOf } from '../lib/roles.js'
 
 export default function CraftsmanCard({ craftsman, user, isFavorite, onToggleFavorite, onBook }) {
   const { lang, t } = useLang()
+  const isAdmin = roleOf(user) === 'admin'
   const ratingInfo = craftsman.rating || { average: 0, count: 0 }
   const ratingAvg = ratingInfo.average
   const ratingCount = ratingInfo.count
@@ -76,13 +78,15 @@ export default function CraftsmanCard({ craftsman, user, isFavorite, onToggleFav
       </div>
 
       <div className="card-actions">
-        <button
-          className="btn-primary"
-          disabled={!craftsman.available}
-          onClick={() => onBook(craftsman)}
-        >
-          {t('common.book')}
-        </button>
+        {!isAdmin && (
+          <button
+            className="btn-primary"
+            disabled={!craftsman.available}
+            onClick={() => onBook(craftsman)}
+          >
+            {t('common.book')}
+          </button>
+        )}
         <Link to={'/craftsmen/' + craftsman.id} className="btn-secondary" style={{ textDecoration: 'none' }}>
           {t('common.viewProfile')}
         </Link>
@@ -92,7 +96,7 @@ export default function CraftsmanCard({ craftsman, user, isFavorite, onToggleFav
           </button>
         )}
       </div>
-      {!craftsman.available && <p className="muted">{t('craftsmen.bookDisabled')}</p>}
+      {!isAdmin && !craftsman.available && <p className="muted">{t('craftsmen.bookDisabled')}</p>}
     </article>
   )
 }

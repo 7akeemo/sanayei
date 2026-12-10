@@ -3,6 +3,7 @@ import CraftsmanCard from '../components/CraftsmanCard.jsx'
 import HowItWorks from '../components/HowItWorks.jsx'
 import TradeGrid from '../components/TradeGrid.jsx'
 import { useLang } from '../LanguageContext.jsx'
+import { roleOf } from '../lib/roles.js'
 
 export default function HomePage({ craftsmen, requests, reviews, user, favorites, onToggleFavorite, onBook }) {
   const { t } = useLang()
@@ -49,9 +50,11 @@ export default function HomePage({ craftsmen, requests, reviews, user, favorites
       <section className="hero">
         <h2>{t('home.heroTitle')}</h2>
         <p>{t('home.heroSubtitle')}</p>
-        <button className="btn-primary" onClick={goToGeneralBooking}>
-          {t('home.generalRequestBtn')}
-        </button>
+        {roleOf(user) !== 'admin' && (
+          <button className="btn-primary" onClick={goToGeneralBooking}>
+            {t('home.generalRequestBtn')}
+          </button>
+        )}
         <div className="stats-bar">
           <div className="stat">
             <strong>{craftsmen.length}</strong>

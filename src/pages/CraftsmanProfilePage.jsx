@@ -6,6 +6,7 @@ import * as api from '../lib/api.js'
 import { dayLabel, formatDate } from '../lib/helpers.js'
 import { tradeName } from '../data/trades.js'
 import { useLang } from '../LanguageContext.jsx'
+import { roleOf } from '../lib/roles.js'
 
 const DIMENSION_KEYS = ['tidiness', 'reliability', 'courtesy', 'quality']
 
@@ -13,6 +14,7 @@ export default function CraftsmanProfilePage({ user, favorites = [], onToggleFav
   const { id } = useParams()
   const navigate = useNavigate()
   const { lang, t } = useLang()
+  const isAdminUser = roleOf(user) === 'admin'
   const [profile, setProfile] = useState(null)
   const [profileReviews, setProfileReviews] = useState([])
   const [isLoading, setIsLoading] = useState(true)
@@ -170,13 +172,15 @@ export default function CraftsmanProfilePage({ user, favorites = [], onToggleFav
               </div>
             )}
             <div className="card-actions" style={{ marginTop: 12 }}>
-              <button
-                className="btn-primary"
-                disabled={!profile.available || !profile.verified}
-                onClick={bookThisCraftsman}
-              >
-                {t('common.book')}
-              </button>
+              {!isAdminUser && (
+                <button
+                  className="btn-primary"
+                  disabled={!profile.available || !profile.verified}
+                  onClick={bookThisCraftsman}
+                >
+                  {t('common.book')}
+                </button>
+              )}
               {canFavorite && (
                 <button
                   className={favClass}
@@ -187,8 +191,8 @@ export default function CraftsmanProfilePage({ user, favorites = [], onToggleFav
                 </button>
               )}
             </div>
-            {!profile.available && <p className="muted">{t('craftsmen.bookDisabled')}</p>}
-            {profile.available && !profile.verified && (
+            {!isAdminUser && !profile.available && <p className="muted">{t('craftsmen.bookDisabled')}</p>}
+            {!isAdminUser && profile.available && !profile.verified && (
               <p className="muted">{t('craftsmen.bookDisabledUnverified')}</p>
             )}
           </div>
