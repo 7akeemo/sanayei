@@ -274,6 +274,20 @@ export default function App() {
     return <AdminPage user={currentUser} />
   }
 
+  // صفحات العميل: الأدمن يقدر يفتحها (تصفّح) بس بيشوف رسالة بدل المحتوى.
+  function clientOnly(element) {
+    if (roleOf(currentUser) !== 'admin') return element
+    return (
+      <div className="card">
+        <h2>{t('admin.clientOnlyTitle')}</h2>
+        <p className="muted">{t('admin.clientOnlyBody')}</p>
+        <button className="btn-primary" onClick={() => navigate('/admin')}>
+          {t('admin.title')}
+        </button>
+      </div>
+    )
+  }
+
   function myRequestsElement() {
     return (
       <MyRequestsPage
@@ -346,13 +360,13 @@ export default function App() {
             />
           )}
         />
-        <Route path="/book" element={guarded('/book', <BookingPage user={currentUser} />)} />
+        <Route path="/book" element={guarded('/book', clientOnly(<BookingPage user={currentUser} />))} />
         <Route
           path="/book/:craftsmanId"
-          element={guarded('/book/x', <BookingPage user={currentUser} />)}
+          element={guarded('/book/x', clientOnly(<BookingPage user={currentUser} />))}
         />
-        <Route path="/my-requests" element={guarded('/my-requests', myRequestsElement())} />
-        <Route path="/home-profile" element={guarded('/home-profile', homeProfileElement())} />
+        <Route path="/my-requests" element={guarded('/my-requests', clientOnly(myRequestsElement()))} />
+        <Route path="/home-profile" element={guarded('/home-profile', clientOnly(homeProfileElement()))} />
         <Route path="/dashboard" element={guarded('/dashboard', dashboardElement())} />
         <Route path="/admin" element={guarded('/admin', adminElement())} />
         <Route path="/auth" element={<AuthPage onAuth={handleSignedIn} />} />

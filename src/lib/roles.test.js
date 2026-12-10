@@ -70,10 +70,12 @@ describe('حراسة المسارات', () => {
     expect(guardRoute(guest, '/').allow).toBe(true)
   })
 
-  test('الأدمن بيروح لصفحته وللرئيسية ومينفعش يدخل صفحات العميل التانية', () => {
-    expect(guardRoute(admin, '/').allow).toBe(true)
+  test('الأدمن يتصفح الموقع كله ما عدا لوحة الحرفي', () => {
+    for (const path of ['/', '/craftsmen', '/craftsmen/x', '/book', '/book/x', '/my-requests', '/home-profile', '/faq', '/admin']) {
+      expect(guardRoute(admin, path).allow, path).toBe(true)
+    }
+    expect(guardRoute(admin, '/dashboard')).toEqual({ allow: false, redirect: '/admin' })
     expect(paths(admin)).toContain('/')
-    expect(guardRoute(admin, '/admin').allow).toBe(true)
-    expect(guardRoute(admin, '/my-requests')).toEqual({ allow: false, redirect: '/admin' })
+    expect(paths(admin)).toContain('/admin')
   })
 })
