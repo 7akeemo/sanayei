@@ -1349,7 +1349,7 @@ button.star:hover {
 
 .tabs {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 16px;
   flex-wrap: wrap;
 }
@@ -1359,7 +1359,7 @@ button.star:hover {
   background: var(--surface);
   color: var(--text);
   border-radius: 999px;
-  padding: 8px 18px;
+  padding: 8px 13px;
   font-size: 15.5px;
   transition: background 0.2s ease;
 }
