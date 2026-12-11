@@ -16,7 +16,6 @@ The functional documentation (user stories US-1 to US-10 with acceptance criteri
 | [`diagrams.md`](diagrams.md) | Diagrams in Mermaid — ERD (9 of the 11 collections from `server/models.ts`), DFD (context + level 1), Use Case Diagram, Sequence Diagram (booking and payment), State Diagram (request states), Class Diagram |
 | [`test-plan.md`](test-plan.md) | Test plan — 135 numbered test cases (TC-01 to TC-135) with inputs and expected output, tied to the actual API endpoints |
 | [`user-manual.md`](user-manual.md) | User manual — separate for each role: client, craftsman, admin (steps in order + demo accounts) |
-| [`presentation-outline.md`](presentation-outline.md) | Final presentation outline — 13 numbered slides (problem, solution, architecture, live demo, challenges, future) |
 
 ## Other documentation files
 

@@ -9,6 +9,27 @@ has a dark mode, separate pages (React Router), and three interfaces: **client**
 
 ---
 
+## Live deployment (the running version)
+
+The project is deployed and running at **https://sanayei.onrender.com** — the front end and the API on one
+address (the Express server serves the built `dist/` folder too).
+
+| Part | Where it runs |
+|---|---|
+| The app (front end + API) | Render, web service `sanayei` (Node, **Free** plan). The free instance sleeps after 15 minutes without traffic, and the first request after that can take about 50 seconds |
+| The database | MongoDB Atlas, cluster `cluster0`, database `sanayei` |
+| OTP email | Brevo SMTP (see the Email setup section) |
+| The source code | https://github.com/7akeemo/sanayei (branch `main`) |
+
+To deploy a change: push to `main`, then open the service in the Render dashboard and choose
+**Manual Deploy → Deploy latest commit** (pushing alone does not start a deploy on this service).
+The build takes about a minute and the deploy page shows when the new version is live.
+
+The super admin on the live site is the account in `ADMIN_EMAIL`, created automatically on start-up from
+`ADMIN_EMAIL`/`ADMIN_PASSWORD` (see the admin panel section). The demo accounts are the same ones listed below.
+
+---
+
 ## Screenshots
 
 Real screenshots of the running application (English interface, seeded demo data):
@@ -110,7 +131,7 @@ The server runs in the background on `http://localhost:3001`.
 | `npm run dev:server` | Runs the back end only (Express on port 3001, with `tsx` for the TypeScript files) |
 | `npm run build` | Builds a ready version of the front end (it comes out in the `dist/` folder) |
 | `npm run preview` | Runs the `build` version so you can check it before delivery (the server must be running) |
-| `npm test` | Runs the automated API tests (244 tests — on an in-memory MongoDB database) |
+| `npm test` | Runs the automated API tests (274 tests — on an in-memory MongoDB database) |
 | `npm run typecheck` | Checks the TypeScript types in the server without generating files |
 | `npm run build:server` | Converts the server's `.ts` files to `.js` in the `server-dist/` folder |
 
@@ -228,20 +249,17 @@ npm test
 The command runs all the tests once and shows the result on the screen —
 the test files run sequentially (`--fileParallelism=false`) because each file
 starts its own in-memory MongoDB instance.
-All the tests must pass (244 tests) before delivery.
+All the tests must pass (274 tests) before delivery.
 
 ### What do the tests cover?
 
-The tests are in 13 files (`server/server.test.js` + the file
-`server/email-verification.test.js` for enforcing email confirmation + 3 files
-`server/security-fixes-*.test.js` for the security audit fixes + the file
-`server/features-ratings.test.js` for detailed ratings + the file
-`server/features-photos.test.js` for request photos + the file
-`server/features-noshow.test.js` for cancellation fees and reliability + the file
-`server/features-home.test.js` for the home profile and maintenance reminders + the file
-`server/features-quotes.test.js` for quote comparison + the file
-`server/features-urgent.test.js` for urgent booking and smart matching + the file
-`server/features-tracking.test.js` for live tracking and arrival time), and they cover the complete
+The tests are in 16 files — 14 API test files in `server/` (`server.test.js` for the accounts,
+requests, payment and admin routes, `email-verification.test.js` for enforcing email confirmation,
+`role-separation.test.js`, `security-hardening.test.js`, 3 files `security-fixes-*.test.js` for the
+security audit fixes, and 7 files `features-*.test.js` for detailed ratings, request photos,
+cancellation fees and reliability, the home profile and maintenance reminders, quote comparison,
+urgent booking and smart matching, and live tracking) plus 2 unit test files in `src/lib/`
+(`chat.test.js` for the chat rules and `roles.test.js` for the route guards). Between them they cover the complete
 usage cycle (tied to the user stories in `FUNCTIONAL_DOCS.md`):
 
 | Group | What it tests |
@@ -451,7 +469,6 @@ the documentation in the `docs/` folder:
 | [`docs/diagrams.md`](docs/diagrams.md) | Diagrams in Mermaid — ERD (9 of the 11 collections), DFD (context + level 1), Use Case, Sequence (booking and payment), State (request states), Class |
 | [`docs/test-plan.md`](docs/test-plan.md) | Test plan — 135 numbered test cases (TC-01 to TC-135) with inputs and expected output, tied to the actual API endpoints |
 | [`docs/user-manual.md`](docs/user-manual.md) | User manual — separate for each role: client, craftsman, admin (steps in order + demo accounts) |
-| [`docs/presentation-outline.md`](docs/presentation-outline.md) | Final presentation outline — 13 numbered slides (problem, solution, architecture, live demo, challenges, future) |
 
 The diagrams are written in Mermaid and render automatically on GitHub and in most Markdown editors.
 
@@ -479,7 +496,13 @@ The diagrams are written in Mermaid and render automatically on GitHub and in mo
 | `server/db.json` | The old data file — it stays as an import source for the migration only (the server no longer reads from it) |
 | `server/otp.ts` | The OTP verification codes (6 digits, 10 minutes, single use) — TypeScript |
 | `server/email.ts` | Sending emails with nodemailer + demo mode — TypeScript |
-| `server/server.test.js` | The automated API tests (89 tests with Vitest + Supertest against in-memory MongoDB) |
+| `server/server.test.js` | The automated API tests (97 tests with Vitest + Supertest against in-memory MongoDB) |
+| `server/email-verification.test.js` | Tests for enforcing email confirmation (12 tests: the locked features for an unconfirmed account, and what opens up after confirming) |
+| `server/security-hardening.test.js` | Tests for the security hardening (13 tests) |
+| `server/security-fixes-core.test.js` | Tests for the core security audit fixes (15 tests) |
+| `server/security-fixes-privacy.test.js` | Tests for the privacy and upload fixes (12 tests) |
+| `server/security-fixes-payment.test.js` | Tests for the payment fixes (3 tests) |
+| `server/role-separation.test.js` | Tests for the role separation between client, craftsman and admin (3 tests) |
 | `server/features-ratings.test.js` | Tests for the detailed documented ratings (9 tests: saving the dimensions + validating their range + the dimension averages + the `verifiedJob` badge) |
 | `server/features-photos.test.js` | Tests for the request photos (10 tests: uploading problem photos + completion photos + the limits on count, ownership and status + clearing the files on 404) |
 | `server/features-noshow.test.js` | Tests for the cancellation fees and reliability (7 tests: free, late, no-appointment and unpaid cancellation and the craftsman's cancellation + the reliability score) |
@@ -491,7 +514,7 @@ The diagrams are written in Mermaid and render automatically on GitHub and in mo
 | `tsconfig.json` | The server's TypeScript settings (NodeNext, strict) |
 | `vitest.config.js` | The test settings (mapping the server imports to `.ts` files) |
 | `FUNCTIONAL_DOCS.md` | The functional documentation — the ten user stories with acceptance criteria |
-| `docs/` | The capstone documentation: proposal, risks, KPIs, Mermaid diagrams, test plan, user manual, presentation outline |
+| `docs/` | The capstone documentation: proposal, risks, KPIs, Mermaid diagrams, test plan, user manual |
 | `docker-compose.yml` | Running the whole project (front end + back end + MongoDB) with one command |
 | `Dockerfile.frontend` | The front end image (built with Node + run with nginx) |
 | `Dockerfile.backend` | The back end image (Node + running the server with tsx) |
@@ -504,6 +527,8 @@ The diagrams are written in Mermaid and render automatically on GitHub and in mo
 | `src/data/trades.js` | The list of the eight trades (name and description in Arabic/English) |
 | `src/lib/api.js` | All the talking to the back end — a function for each API endpoint |
 | `src/lib/helpers.js` | Small shared functions (status texts, date formatting, the warranty, weekdays) |
+| `src/lib/chat.test.js` | Unit tests for the chat rules (17 tests) |
+| `src/lib/roles.test.js` | Unit tests for the route guards and the home page per role (10 tests) |
 | `src/components/icons.jsx` | The logo and the icons — all SVG drawn in code (no emoji) |
 | `src/components/Header.jsx` | The top bar + the page links + the language and theme toggles + the notifications bell |
 | `src/components/NotificationsBell.jsx` | The notifications bell inside the site |
@@ -550,8 +575,7 @@ sanayei-react-project/
 │   ├── kpis.md
 │   ├── diagrams.md       ← Mermaid diagrams (ERD, DFD, Use Case, Sequence, State and Class)
 │   ├── test-plan.md      ← 135 test cases
-│   ├── user-manual.md
-│   └── presentation-outline.md
+│   └── user-manual.md
 ├── server/
 │   ├── server.js     ← the back end (Express)
 │   ├── homeRules.js  ← the maintenance rules engine (maintenance date, status and seasonal hint)
@@ -565,7 +589,13 @@ sanayei-react-project/
 │   ├── db.json       ← the old data file (an import source for the migration only)
 │   ├── otp.ts        ← the verification codes (TypeScript)
 │   ├── email.ts      ← sending the emails (TypeScript)
-│   ├── server.test.js ← the automated tests (89 tests)
+│   ├── server.test.js ← the automated tests (97 tests)
+│   ├── email-verification.test.js ← tests for enforcing email confirmation (12 tests)
+│   ├── role-separation.test.js ← tests for the role separation (3 tests)
+│   ├── security-hardening.test.js ← tests for the security hardening (13 tests)
+│   ├── security-fixes-core.test.js ← tests for the core security fixes (15 tests)
+│   ├── security-fixes-privacy.test.js ← tests for the privacy and upload fixes (12 tests)
+│   ├── security-fixes-payment.test.js ← tests for the payment fixes (3 tests)
 │   ├── features-ratings.test.js ← tests for the detailed ratings (9 tests)
 │   ├── features-photos.test.js ← tests for the request photos (10 tests)
 │   ├── features-noshow.test.js ← tests for the cancellation fees and reliability (7 tests)
@@ -907,6 +937,10 @@ and there is an automatic refresh every 20 seconds, so the screen always shows t
 The project comes with demo data for the presentation only (11 users + 8 craftsmen + one request),
 marked "demo" next to them, so the site does not open empty the first time.
 
+> On the live site (https://sanayei.onrender.com) these two buttons work on the real database, so the
+> demo accounts and the demo request disappear for everyone using it. Press them only if you really mean
+> to reset the live demo.
+
 You have two ways to delete them:
 
 1. **From the site itself (the easiest way):** scroll to the bottom of the page and press the **"Delete the demo data"** button
@@ -920,6 +954,9 @@ You have two ways to delete them:
 ---
 
 ## Try the site quickly (the demo scenario)
+
+> The same steps work on the live site (https://sanayei.onrender.com) with the same demo accounts.
+> On the live site the super admin already exists, so step 8 is only logging in with it.
 
 1. Open the site as a guest and browse the trades, the craftsman directory and a craftsman page, then press "Login / Sign up"
    and log in with the demo account: the phone `01111111111` and the password `123456`.
@@ -956,7 +993,7 @@ You have two ways to delete them:
 - **SVG drawn in code** — the logo and all the icons (no emoji in the interface).
 - **Leaflet + OpenStreetMap** — the live tracking map (free tiles, with no API key).
 - **TypeScript (gradual)** — the server's types and its small files were converted (see the next section).
-- **Vitest + Supertest** — automated API tests (244 tests against in-memory MongoDB).
+- **Vitest + Supertest** — automated API tests (274 tests against in-memory MongoDB).
 - **Docker + nginx** — running the whole project with one command (`docker compose up --build`): front end + back end + MongoDB.
 
 ---

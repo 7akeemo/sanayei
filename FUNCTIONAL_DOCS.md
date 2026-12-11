@@ -11,7 +11,7 @@
 > item in the checklist: *User Stories + Acceptance Criteria*.
 >
 > Additional documentation: the [`docs/`](docs/README.md) folder has the project proposal, the risk analysis,
-> the success indicators, the diagrams, the test plan, the user manual, and the presentation outline.
+> the success indicators, the diagrams, the test plan and the user manual.
 
 ---
 

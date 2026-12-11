@@ -3,9 +3,12 @@
 > **Goal:** make sure all ten user stories (US-1 to US-10) work according to their acceptance
 > criteria, and that the API endpoints validate the inputs, the permissions and the request statuses.
 >
-> **Test environment:** the server runs locally on `http://localhost:3001`, and the front end
-> on `http://localhost:5173` (the command `npm run dev`). The automated tests are in 13 files
-> (`server/server.test.js` + `server/email-verification.test.js` + 3 files `server/security-fixes-*.test.js` + 7 files `server/features-*.test.js`)
+> **Test environment:** the deployed site is at `https://sanayei.onrender.com` (Render + MongoDB Atlas),
+> and the same build runs locally with the server on `http://localhost:3001` and the front end on
+> `http://localhost:5173` (the command `npm run dev`). The automated tests are in 16 files
+> (`server/server.test.js` + `server/email-verification.test.js` + `server/role-separation.test.js`
+> + `server/security-hardening.test.js` + 3 files `server/security-fixes-*.test.js`
+> + 7 files `server/features-*.test.js` + `src/lib/chat.test.js` + `src/lib/roles.test.js`), 274 tests in total
 > (Vitest + Supertest) and run against **in-memory MongoDB**
 > (`mongodb-memory-server`), not the real database — with the command `npm test`
 > (the files run sequentially, because each file starts its own MongoDB instance).

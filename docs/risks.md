@@ -84,13 +84,14 @@
 ## R7 — Time pressure around delivery and the demo (operational)
 
 - **Description:** the DEPI dates are fixed (implementation 30 November 2026, and the presentation and reports
-  4 December 2026) — any delay in a feature or a failure during the demo affects the grade.
+  12 December 2026) — any delay in a feature or a failure during the demo affects the grade.
 - **Probability:** medium — **Impact:** high — **Priority:** high
 - **Mitigation:**
   - A ready, tested demo scenario (in the README) with fixed demo accounts.
   - Built-in demo data (11 accounts + 8 craftsmen + one request), so the site does not open empty.
-  - Running with one command (`npm run dev`) with no external configuration, and the OTP has a demo
-    mode, so the demo does not depend on a real email.
+  - Running locally with one command (`npm run dev`) with no external configuration, and the OTP has a
+    demo mode, so a local demo does not depend on a real email; the deployed site has its own SMTP account
+    (Brevo), so codes arrive by email there.
   - A test plan (`test-plan.md`) executed before the demo.
 
 ---

@@ -1,7 +1,9 @@
 # User manual — Sanayei (صنايعي) project
 
 > A separate guide for each role: **client**, **craftsman**, **admin**.
-> Running it: `npm run dev` from the project folder, then open `http://localhost:5173`
+> The deployed site: **https://sanayei.onrender.com** (Render + MongoDB Atlas; the free instance sleeps after
+> 15 minutes without traffic, so the first request can take about 50 seconds).
+> To run it locally: `npm run dev` from the project folder, then open `http://localhost:5173`
 > (the server is on `http://localhost:3001`).
 
 ---

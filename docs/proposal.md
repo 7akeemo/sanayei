@@ -106,12 +106,14 @@ and no request tracking — which is what Sanayei solves.
 | Planning and requirements gathering | 16 October 2026 |
 | Analysis and design | 6 November 2026 |
 | Implementation (code and running) | 30 November 2026 |
-| Final presentation and reports — all documents on GitHub | 4 December 2026 |
+| Final presentation and reports — all documents on GitHub | 12 December 2026 |
 
 ## 8. Success Criteria
 
 - All ten user stories (US-1 to US-10 in `FUNCTIONAL_DOCS.md`) implemented and working.
-- The project runs with one command (`npm run dev`) with no external configuration.
+- The project runs locally with one command (`npm run dev`) with no external configuration; the deployed
+  version (https://sanayei.onrender.com) needs only the environment variables for the database, the session
+  secret and the SMTP account.
 - The full demo scenario (booking → acceptance → payment → start → completion → rating → receipt)
   runs without errors.
 - The test plan (`test-plan.md`) passes all its cases.

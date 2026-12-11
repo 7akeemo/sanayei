@@ -46,7 +46,7 @@
 |---|---|---|---|
 | KPI-16 | User story coverage | 10/10 user stories documented with acceptance criteria | `FUNCTIONAL_DOCS.md` |
 | KPI-17 | Documentation completeness | Every section of the DEPI guide is covered (proposal, risks, KPIs, diagrams, testing, user manual, presentation) | The `docs/` folder |
-| KPI-18 | Meeting the deadlines | Implementation before 30 November 2026, and the presentation and reports on 4 December 2026 | The DEPI guide dates |
+| KPI-18 | Meeting the deadlines | Implementation before 30 November 2026, and the presentation and reports on 12 December 2026 | The DEPI guide dates (the presentation was moved to Saturday 12 December 2026) |
 
 ---
 
