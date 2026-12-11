@@ -162,11 +162,7 @@ MongoDB service, and the uploaded files are kept in the `server/` folder on your
 so nothing is lost when you stop or remove the containers — you can start it again at any time and find everything
 as it was. To delete the database data permanently: `docker compose down -v`.
 
-### Email (OTP)
-
-If you want the verification codes sent by real email instead of demo mode, make a `.env`
-file at the project root copied from `.env.example` and put the email details in it before running.
-And if there is no `.env` file, the project runs normally and the OTP code is printed in the server screen.
+For real email codes instead of demo mode, see the "Email setup (OTP)" section below.
 
 ### How is the work split?
 
