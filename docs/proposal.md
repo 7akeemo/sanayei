@@ -57,7 +57,7 @@ and no request tracking — which is what Sanayei solves.
 - **Native mobile app:** the project is responsive web only.
 - **Live location tracking (GPS):** sorting "by nearest" relies on the text area,
   not GPS coordinates.
-- **AI assistant:** postponed to a later phase (needs an API key and internet during the demo).
+- **AI assistant:** postponed to a later phase (needs an API key and an internet connection).
 - **External database:** the data runs on MongoDB through Mongoose (11 collections). The old JSON store
   (`server/db.json`) is only a historical fallback and the import source for `npm run migrate`, and
   `server/db.ts` keeps the data layer isolated.

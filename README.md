@@ -294,7 +294,7 @@ The tests **never touch the real MongoDB database**:
 3. After the tests, the in-memory database is closed automatically.
 
 So you can run `npm test` at any time without worrying about the seeds
-or any data you recorded during the demo — and you do not need MongoDB installed on your machine
+or any data you recorded — and you do not need MongoDB installed on your machine
 for the tests to run.
 
 ### Technical notes
@@ -322,7 +322,7 @@ for the tests to run.
   finds a "confirm your email first" screen — and every site feature (booking, quotes, chat,
   favourites, the home profile, uploading photos) returns **403** with the code `email_verification_required`
   until the code is entered. The directory, the home page and the craftsman pages are still open to the guest,
-  and the seed accounts and the super admin are confirmed from the start, so the demo is not affected.
+  and the seed accounts and the super admin are confirmed from the start, so existing accounts are not affected.
   If an old account was registered before this change: log in with it, press "send a new code",
   and the code appears in the yellow box (development mode) or in the server screen.
 - **Login** with the phone number **or** the email + password.
@@ -345,7 +345,7 @@ for the tests to run.
   Normal sign-up gives `client` or `craftsman` only, and the first account to register
   is **not** an admin — this rule changed in the security fixes.
 
-### Demo accounts for the presentation (the password for all accounts: `123456`)
+### Demo accounts (the password for all accounts: `123456`)
 
 | Account | Phone / email | Role |
 |---|---|---|
@@ -373,7 +373,7 @@ for the tests to run.
 
 The OTP codes are sent by email through SMTP (the nodemailer library).
 **If you set nothing up, the project runs normally in "demo mode":** the code is printed
-in the server screen and appears in a "demo mode" box on the site — and that is enough for the demo and the delivery.
+in the server screen and appears in a "demo mode" box on the site — and that is enough to run the project locally.
 
 To send real emails, copy the `.env.example` file as `.env` and fill in your details:
 
@@ -475,8 +475,6 @@ The diagrams are written in Mermaid and render automatically on GitHub and in mo
 ---
 
 ## Project file map
-
-> Note: the code has no comments (they were removed before presenting to the instructor) — the detailed explanation is in these documents and in the code study sheet (`code-cheat-sheet.md` — a separate file sent with the project).
 
 | File | What it does |
 |---|---|
@@ -729,7 +727,7 @@ The server stores only 3 fields on the request: `trackingStatus` (`none` /
 `on_my_way` / `arrived`), `trackingStartedAt` and `trackingEtaMinutes` — with no
 coordinates at all. As soon as the request becomes `in_progress`, `done` or `cancelled`, the tracking
 is reset automatically. In the interface, the client sees a Leaflet + OpenStreetMap map
-(the `TrackingMap.jsx` component) in the accepted request card: the client's point is fixed in the demo from
+(the `TrackingMap.jsx` component) in the accepted request card: the client's point is fixed from
 their area, and the craftsman's marker moves on a straight line towards it in proportion to the time elapsed out of
 the expected time (refreshed every 3 seconds) with a countdown of the remaining minutes — a demo
 simulation with no real GPS and no WebSockets. The map needs internet for
@@ -934,7 +932,7 @@ and there is an automatic refresh every 20 seconds, so the screen always shows t
 
 ## How do you delete the demo data?
 
-The project comes with demo data for the presentation only (11 users + 8 craftsmen + one request),
+The project comes with demo data (11 users + 8 craftsmen + one request),
 marked "demo" next to them, so the site does not open empty the first time.
 
 > On the live site (https://sanayei.onrender.com) these two buttons work on the real database, so the
@@ -965,7 +963,7 @@ curl -X DELETE https://sanayei.onrender.com/api/seed -b "sanayei_session=<token>
 
 ---
 
-## Try the site quickly (the demo scenario)
+## Try the site quickly
 
 > The same steps work on the live site (https://sanayei.onrender.com) with the same demo accounts.
 > On the live site the super admin already exists, so step 8 is only logging in with it.
@@ -980,7 +978,7 @@ curl -X DELETE https://sanayei.onrender.com/api/seed -b "sanayei_session=<token>
 5. Log out and log in again with the client and "My requests" — pay (try the payment method, and see the 10% commission).
 6. Log in with Mohamed's account again: press "I started the work" then "I finished the job" — and try the chat between them.
 7. Log in with the client: print the receipt, and rate the work with stars.
-8. **Try the admin:** create the super admin account before the demo with the command
+8. **Try the admin:** create the super admin account with the command
    `npm run create-admin -- admin@sanayei.local "an 8-character password"` (or put
    `ADMIN_EMAIL`/`ADMIN_PASSWORD` in `.env`) and log in with it — you will find the
    "Admin panel" link in the top bar. Open it and see the reports (the revenue

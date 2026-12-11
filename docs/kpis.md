@@ -16,7 +16,7 @@
 
 ## 2. Adoption & Usage indicators
 
-| # | Indicator | Target (for the demo) | Measurement method |
+| # | Indicator | Target | Measurement method |
 |---|---|---|---|
 | KPI-5 | Registration completion | 100% of valid registration attempts create an account and confirm the OTP successfully | Scenario US-1 in the test plan |
 | KPI-6 | Successful booking rate | 100% of valid bookings with an available craftsman create a request with status `new` | Scenario US-2 |
@@ -50,12 +50,12 @@
 
 ---
 
-## Quick summary — the 5 most important indicators for the demo
+## Quick summary — the 5 most important indicators
 
 | Indicator | Target |
 |---|---|
 | API response time | < 200ms |
-| Request completion rate in the demo | 100% |
+| Request completion rate | 100% |
 | Payment calculation accuracy (discount / 10% commission / 90% payout) | 100% |
 | User stories implemented and documented | 10/10 |
 | API test success | 100% |

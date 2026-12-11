@@ -30,8 +30,8 @@
   to dictionary attacks and rainbow tables if the data file leaks.
 - **Probability:** low (local file) — **Impact:** high — **Priority:** medium
 - **Mitigation:**
-  - In the current project: accepted as an educational project, and the demo passwords (`123456`)
-    are for the demo only.
+  - In the current project: accepted as an educational project, and the demo account passwords
+    (`123456`) are only for the demo accounts.
   - For production: switch to bcrypt or Argon2 with an automatic salt, and enforce a minimum
     password length (at least 8 characters).
 
@@ -81,18 +81,18 @@
     real payment needs a gateway (Paymob), a registered company and a bank account.
   - For production: integrate an approved payment gateway + an audit log for every transaction.
 
-## R7 — Time pressure around delivery and the demo (operational)
+## R7 — Time pressure around delivery (operational)
 
 - **Description:** the DEPI dates are fixed (implementation 30 November 2026, and the presentation and reports
-  12 December 2026) — any delay in a feature or a failure during the demo affects the grade.
+  12 December 2026) — any delay in a feature or a failure during the delivery affects the outcome.
 - **Probability:** medium — **Impact:** high — **Priority:** high
 - **Mitigation:**
   - A ready, tested demo scenario (in the README) with fixed demo accounts.
   - Built-in demo data (11 accounts + 8 craftsmen + one request), so the site does not open empty.
   - Running locally with one command (`npm run dev`) with no external configuration, and the OTP has a
-    demo mode, so a local demo does not depend on a real email; the deployed site has its own SMTP account
+    demo mode, so a local run does not depend on a real email; the deployed site has its own SMTP account
     (Brevo), so codes arrive by email there.
-  - A test plan (`test-plan.md`) executed before the demo.
+  - A test plan (`test-plan.md`) executed before the delivery.
 
 ---
 
