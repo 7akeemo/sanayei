@@ -1,6 +1,5 @@
 // فصل الأدوار في الواجهة: كل الدوال هنا نقية (من غير React) عشان نختبرها بسهولة.
 // App.jsx بيستعملها للتوجيه والحراسة، والـHeader بيستعملها للقايمة.
-//
 // الأدوار: guest (زائر) | client (عميل) | craftsman (حرفي) | admin (أدمن/سوبر أدمن)
 
 export function roleOf(user) {
@@ -10,7 +9,6 @@ export function roleOf(user) {
   return 'client'
 }
 
-// الصفحة الرئيسية الحقيقية لكل دور
 export function homePathFor(user) {
   const role = roleOf(user)
   if (role === 'craftsman') return '/dashboard'

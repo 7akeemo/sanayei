@@ -3,8 +3,8 @@ import * as api from '../lib/api.js'
 import { useLang } from '../LanguageContext.jsx'
 
 // شاشة إجبارية لأي حساب لسه مأكّدش إيميله: مفيش وصول لمزايا الموقع غير بعد
-// إدخال الكود اللي بيتبعت على الإيميل. الكود في وضع التطوير بيظهر في الصندوق
-// الأصفر (نفس صندوق التسجيل) عشان التجربة تقدر تتأكد قدام الناس.
+// إدخال الكود اللي بيتبعت على الإيميل. وفي وضع التطوير الكود بيظهر في
+// الصندوق الأصفر (نفس صندوق التسجيل).
 export default function EmailVerificationScreen({ user, onVerified, onLogout }) {
   const { t } = useLang()
   const [code, setCode] = useState('')

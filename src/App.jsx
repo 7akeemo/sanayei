@@ -242,7 +242,6 @@ export default function App() {
     reloadData()
   }
 
-  // حارس الدور: لو الدور مش مسموح له بالمسار بنحوّله لصفحته (أو لصفحة الدخول للزائر).
   function guarded(path, element) {
     const verdict = guardRoute(currentUser, path)
     if (verdict.allow) return element

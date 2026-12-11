@@ -2,10 +2,8 @@ import { closeSync, openSync, readSync, renameSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { randomBytes } from 'node:crypto'
 
-// ---------------------------------------------------------------------------
 // فحص حقيقي لنوع الصورة من أول بايتات الملف، مش من الـ mimetype اللي العميل بيقوله.
 // كده ملف HTML متسمّى "صورة" مينفعش يتحفظ كصورة ويتخدم من نفس الدومين (stored XSS).
-// ---------------------------------------------------------------------------
 
 export type ImageType = 'jpg' | 'png' | 'webp'
 

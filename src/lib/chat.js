@@ -16,7 +16,6 @@ function dayKey(d) {
   return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate()
 }
 
-// عنوان الفاصل: النهارده / امبارح / تاريخ كامل
 export function dayLabel(iso, lang = 'ar', now = new Date()) {
   const d = new Date(iso)
   if (!iso || Number.isNaN(d.getTime())) return ''
@@ -82,7 +81,6 @@ export async function trySend(sendFn, text, t) {
   }
 }
 
-// ---- الرسايل غير المقروءة ----
 // بنخزّن آخر وقت رسالة شافها المستخدم في الطلب ده (في المتصفح بس، من غير تغيير في الـAPI).
 export function seenKey(userId, requestId) {
   return 'sanayei_chat_seen_' + userId + '_' + requestId

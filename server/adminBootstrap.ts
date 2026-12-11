@@ -2,11 +2,9 @@ import { loadDB, newId, saveDB } from './db.js'
 import type { AdminPermission } from './types.js'
 import { hashPassword } from './password.js'
 
-// ---------------------------------------------------------------------------
 // إنشاء حساب السوبر أدمن من إعدادات السيرفر (env) — مش من شاشة التسجيل.
 // بيتشغل تلقائيًا مع تشغيل السيرفر لو ADMIN_EMAIL و ADMIN_PASSWORD متظبطين
 // ومفيش سوبر أدمن موجود، وبرضه من السكربت: npm run create-admin
-// ---------------------------------------------------------------------------
 
 const ALL_PERMISSIONS: AdminPermission[] = ['verify', 'users', 'requests', 'chats']
 const MIN_PASSWORD_LENGTH = 8

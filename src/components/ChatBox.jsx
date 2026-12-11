@@ -59,7 +59,6 @@ export default function ChatBox({ request, user, craftsmanName, customerName }) 
     return () => clearInterval(timer)
   }, [fetchMessages])
 
-  // لما النافذة تكون مفتوحة، أي رسالة توصل بتتعلّم إنها اتشافت.
   useEffect(() => {
     if (!open) return
     const latest = latestTimestamp(messages)
@@ -120,7 +119,6 @@ function ChatPanel({ request, user, lang, t, otherName, nameOfSender, messages, 
   const closeRef = useRef(onClose)
   closeRef.current = onClose
 
-  // قفل الإغلاق بـEsc، ومنع تمرير الصفحة اللي ورا (من غير ما نغيّر مكانها)، وتركيز على خانة الكتابة.
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') closeRef.current()
@@ -135,7 +133,6 @@ function ChatPanel({ request, user, lang, t, otherName, nameOfSender, messages, 
     }
   }, [])
 
-  // ننزل لآخر الشات بس لو هو أصلًا قريب من الآخر (أو أول فتح).
   useLayoutEffect(() => {
     const list = scrollRef.current
     if (list && stickToBottom.current) list.scrollTop = list.scrollHeight

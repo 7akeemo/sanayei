@@ -642,7 +642,6 @@ app.post('/api/requests', async (req, res) => {
   // صاحب الطلب هو اللي داخل بس — مينفعش حد يعمل طلب باسم حد تاني.
   // الأدمن بس هو اللي يقدر يسجّل طلب لعميل تاني (مثلًا من التليفون).
   const adminBooking = hasAdminPermission(caller, 'requests') && Boolean(req.body.customerId)
-  // الحرفي مبيعملش طلبات: صفحة الحجز للعميل بس (الأدمن مستثنى فوق).
   if (caller.craftsmanId && !adminBooking) {
     return res.status(403).json({ error: 'حساب الحرفي مينفعش يعمل طلبات. الطلبات للعملاء بس.' })
   }
@@ -2127,7 +2126,7 @@ app.delete('/api/data', async (req, res) => {
   res.json({ cleared: true })
 })
 
-// ---- يخدم واجهة React المبنية (dist) في نفس السيرفر (الرفع على استضافة واحدة) ----
+// يخدم واجهة React المبنية (dist) في نفس السيرفر (الرفع على استضافة واحدة)
 const CLIENT_DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 app.use(express.static(CLIENT_DIST, { index: false, dotfiles: 'deny' }))
 app.get(/^(?!\/api|\/uploads).*/, (req, res, next) => {
@@ -2372,8 +2371,7 @@ function superAdminGuard(req, res, db) {
 // تأكيد الإيميل إجباري: الحساب اللي لسه مأكّدش إيميله ميقدرش يستخدم مزايا
 // الموقع (حجز، عروض أسعار، شات، مفضلة، ملف البيت...). الحساب بيقدر بس يدخل
 // ويشوف /api/me ويطلب كود ويتأكد — وبعدها كل حاجة تفتح.
-// حسابات الأدمن اللي بيعملها السيرفر (create-admin / ADMIN_EMAIL) بتتولد مؤكدة،
-// وحسابات الـ seed كمان مؤكدة، فالعرض التجريبي مبيتأثرش.
+// حسابات الأدمن اللي بيعملها السيرفر (create-admin / ADMIN_EMAIL) وحسابات الـ seed بتتولد مؤكدة.
 function emailVerificationPending(user) {
   if (!user) return false
   if (user.role === 'admin' || user.role === 'super_admin') return false
