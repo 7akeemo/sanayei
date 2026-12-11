@@ -941,15 +941,27 @@ marked "demo" next to them, so the site does not open empty the first time.
 > demo accounts and the demo request disappear for everyone using it. Press them only if you really mean
 > to reset the live demo.
 
-You have two ways to delete them:
+> **There is no button for this in the interface.** Earlier versions of this README described two
+> buttons, "Delete the demo data" and "Clear all data", at the bottom of the page. They do not exist in
+> the app: the pages have no footer and no such control, for a visitor or for an admin. The two
+> operations exist only as API endpoints, and only a super admin can call them:
 
-1. **From the site itself (the easiest way):** scroll to the bottom of the page and press the **"Delete the demo data"** button
-   — it deletes the demo data only and keeps any real data that was recorded.
-2. **Clear everything:** press the **"Clear all data"** button at the bottom of the page — it deletes all the data
-   (demo and real) **except the super admin account** so you can still get into the admin panel afterwards.
+| Endpoint | What it deletes |
+|---|---|
+| `DELETE /api/seed` | Every row marked as demo (`isSeed: true`) in every collection, and keeps the real rows |
+| `DELETE /api/data` | Everything in every collection, **including all the user accounts** |
 
-> Note: if you are logged in with a demo account and you delete the demo data,
-> your account is deleted with it, so you are logged out automatically.
+> About `DELETE /api/data`: it also removes the super admin account. The account comes back on the next
+> start-up only if `ADMIN_EMAIL`/`ADMIN_PASSWORD` are set (that is how it is set up on the live site);
+> otherwise you have to recreate it with `npm run create-admin`. The session you are using stops working
+> as soon as your account is gone.
+
+Both need a super-admin session. Log in, take the `token` from the login response (or the
+`sanayei_session` cookie), and call the endpoint:
+
+```bash
+curl -X DELETE https://sanayei.onrender.com/api/seed -b "sanayei_session=<token>"
+```
 
 ---
 
