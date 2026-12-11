@@ -10,9 +10,9 @@ The functional documentation (user stories US-1 to US-10 with acceptance criteri
 
 | File | Contents |
 |---|---|
-| [`proposal.md`](proposal.md) | Project proposal — problem, goals, scope, stakeholders, main features, technologies, timeline |
+| [`proposal.md`](proposal.md) | Project proposal — problem, goals, scope, stakeholders, main features, technologies, phases of work |
 | [`risks.md`](risks.md) | Risk analysis — 7 risks (security, technical, operational) with probability, impact and a mitigation plan for each |
-| [`kpis.md`](kpis.md) | Measurable success KPIs — performance, usage, service quality, business, and documentation/delivery |
+| [`kpis.md`](kpis.md) | Measurable success KPIs — performance, usage, service quality, business, and documentation |
 | [`diagrams.md`](diagrams.md) | Diagrams in Mermaid — ERD (9 of the 11 collections from `server/models.ts`), DFD (context + level 1), Use Case Diagram, Sequence Diagram (booking and payment), State Diagram (request states), Class Diagram |
 | [`test-plan.md`](test-plan.md) | Test plan — 135 numbered test cases (TC-01 to TC-135) with inputs and expected output, tied to the actual API endpoints |
 | [`user-manual.md`](user-manual.md) | User manual — separate for each role: client, craftsman, admin (steps in order + demo accounts) |

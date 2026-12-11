@@ -15,14 +15,14 @@
   signed token (no JWT). Anyone who knew another user's ID could impersonate them.
 - **Probability:** medium — **Impact:** high — **Priority:** high
 - **Mitigation:**
-  - In the current project scope (local delivery and demo): accepted and documented as a known limitation — roles
+  - In the current project scope (local run and demo): accepted and documented as a known limitation — roles
     and permissions are decided by the server, not the front end, and normal sign-up can never create an admin.
   - For production: replace the header with a signed JWT (or server-side sessions) with an expiry,
     and add `HttpOnly cookies` instead of localStorage.
 
 ## R2 — Passwords hashed with SHA-256 without a salt (security) — ✅ mitigated
 
-- **Status:** mitigated (21 November 2026) — new passwords are hashed
+- **Status:** mitigated — new passwords are hashed
   with bcrypt (cost 10, with an automatic salt) in `server/password.ts`,
   and old hashes (SHA-256) keep working and are upgraded to bcrypt automatically
   on the first successful login (transparent upgrade).
@@ -81,18 +81,19 @@
     real payment needs a gateway (Paymob), a registered company and a bank account.
   - For production: integrate an approved payment gateway + an audit log for every transaction.
 
-## R7 — Time pressure around delivery (operational)
+## R7 — Scope pressure (operational)
 
-- **Description:** the DEPI dates are fixed (implementation 30 November 2026, and the presentation and reports
-  12 December 2026) — any delay in a feature or a failure during the delivery affects the outcome.
+- **Description:** the scope is wide (two roles plus an admin panel, payments, chat, notifications and maps)
+  and the effort available for it is limited — a late feature or a regression in the running app puts the
+  rest of the scope at risk.
 - **Probability:** medium — **Impact:** high — **Priority:** high
 - **Mitigation:**
-  - A ready, tested demo scenario (in the README) with fixed demo accounts.
+  - A ready, tested usage scenario (in the README) with fixed demo accounts.
   - Built-in demo data (11 accounts + 8 craftsmen + one request), so the site does not open empty.
   - Running locally with one command (`npm run dev`) with no external configuration, and the OTP has a
     demo mode, so a local run does not depend on a real email; the deployed site has its own SMTP account
     (Brevo), so codes arrive by email there.
-  - A test plan (`test-plan.md`) executed before the delivery.
+  - A test plan (`test-plan.md`) that is kept up to date and executed on every change.
 
 ---
 
@@ -106,4 +107,4 @@
 | R4 | OTP visible in demo mode | high | medium | medium |
 | R5 | ID photos without encryption | low | high | medium |
 | R6 | Demo payment understood as real | low | medium | low |
-| R7 | Time pressure on delivery and the demo | medium | high | high |
+| R7 | Scope pressure on the build | medium | high | high |

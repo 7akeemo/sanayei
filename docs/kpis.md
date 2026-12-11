@@ -11,7 +11,7 @@
 |---|---|---|---|
 | KPI-1 | API response time (average) | Under 200ms for normal requests (locally) | Measure `fetch` time in the browser, or `curl -w` on `/api/craftsmen` and `/api/requests` |
 | KPI-2 | First page load time (LCP) | Under 2.5 seconds on a normal connection | Browser tools (Lighthouse) on the `build` version |
-| KPI-3 | Build success rate | 100% — `npm run build` succeeds without errors | Run `npm run build` before every delivery |
+| KPI-3 | Build success rate | 100% — `npm run build` succeeds without errors | Run `npm run build` |
 | KPI-4 | API test success rate | 100% of the test plan cases pass | Execute `test-plan.md` + run `npm test` (Vitest + Supertest) |
 
 ## 2. Adoption & Usage indicators
@@ -40,13 +40,13 @@
 | KPI-14 | Trade coverage | 8 trades available in the directory, and at least one craftsman per trade in the demo data | `GET /api/craftsmen` — number of trades covered |
 | KPI-15 | Verified craftsmen rate | 100% of the demo craftsmen are verified (`verified: true`) | The `craftsmen` table in `db.json` |
 
-## 5. Documentation and delivery indicators (Capstone)
+## 5. Documentation indicators (Capstone)
 
 | # | Indicator | Target | Measurement method |
 |---|---|---|---|
 | KPI-16 | User story coverage | 10/10 user stories documented with acceptance criteria | `FUNCTIONAL_DOCS.md` |
-| KPI-17 | Documentation completeness | Every section of the DEPI guide is covered (proposal, risks, KPIs, diagrams, testing, user manual, presentation) | The `docs/` folder |
-| KPI-18 | Meeting the deadlines | Implementation before 30 November 2026, and the presentation and reports on 12 December 2026 | The DEPI guide dates (the presentation was moved to Saturday 12 December 2026) |
+| KPI-17 | Documentation completeness | Every section of the DEPI guide is covered (proposal, risks, KPIs, diagrams, testing, user manual) | The `docs/` folder |
+| KPI-18 | Documentation consistency | Every document in `docs/` matches the shipped code, the API list in `README.md` and the test suite | Cross-check each document against `README.md` and `test-plan.md` |
 
 ---
 

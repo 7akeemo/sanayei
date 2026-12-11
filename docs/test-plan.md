@@ -33,7 +33,7 @@
 | Automated API testing | Vitest + Supertest (`npm test`) | All the API endpoints — the happy paths and the errors |
 | Manual interface testing | The demo scenario in the README | The complete user journey in the browser |
 | Acceptance testing (UAT) | The user stories checklist | Every story with its acceptance criteria |
-| Regression testing | Re-running `npm test` + the build | Before every delivery — `npm run build` must succeed |
+| Regression testing | Re-running `npm test` + the build | `npm run build` must succeed |
 
 ---
 
@@ -215,7 +215,7 @@
 | TC-95 | Importing `db.json` preserves the data and the roles | The command `npm run migrate` on a copy of the real `db.json` | The counts match (11 users, 8 craftsmen, one request), the ids and roles are as they were (the super admin stays a super admin), and re-running does not duplicate the data | `npm run migrate` |
 | TC-96 | The seeds on an empty database | Starting the server on an empty MongoDB | The seeds are planted automatically: 11 users + 8 verified craftsmen + one request, and the password `123456` with a bcrypt hash | — (startup) |
 
-### 2.11 Security audit fixes (21 November)
+### 2.11 Security audit fixes
 
 | # | Case | Inputs | Expected output | API endpoint |
 |---|---|---|---|---|

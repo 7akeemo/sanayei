@@ -70,8 +70,8 @@ and no request tracking — which is what Sanayei solves.
 | **Craftsman** | Regular requests and clear income | The service provider — accepts and carries out requests |
 | **Admin** | Control of the platform and trust in it | Verification review, user management and reports |
 | **Super admin** | Managing the administration team | Promoting registered accounts to admins and setting each admin's permissions |
-| **Project team (Hakeem)** | A complete, presentable graduation project | Development, documentation and the presentation |
-| **DEPI evaluator / the doctor** | A project that covers the capstone checklist | The final assessment |
+| **Project team (Hakeem)** | A complete graduation project | Development and documentation |
+| **DEPI program** | A project that covers the capstone checklist | A review of the code and the documentation |
 | **Visitor** | Decides before signing up | Browses the directory and the FAQ |
 
 ## 5. Main features
@@ -99,14 +99,13 @@ and no request tracking — which is what Sanayei solves.
 | Design | CSS with variables + dark mode + SVG icons drawn in code |
 | Tests | Vitest + Supertest (automated API tests — `server.test.js`) |
 
-## 7. Milestones
+## 7. Phases of work
 
-| Phase | Date (per the DEPI guide) |
+| Phase | Output |
 |---|---|
-| Planning and requirements gathering | 16 October 2026 |
-| Analysis and design | 6 November 2026 |
-| Implementation (code and running) | 30 November 2026 |
-| Final presentation and reports — all documents on GitHub | 12 December 2026 |
+| Planning and requirements gathering | The scope, the ten user stories and the success indicators |
+| Analysis and design | The data model, the ERD and the flow diagrams |
+| Implementation | The running application, the automated tests and this documentation |
 
 ## 8. Success Criteria
 

@@ -130,7 +130,7 @@ The server runs in the background on `http://localhost:3001`.
 | `npm run dev:client` | Runs the front end only (Vite on port 5173) |
 | `npm run dev:server` | Runs the back end only (Express on port 3001, with `tsx` for the TypeScript files) |
 | `npm run build` | Builds a ready version of the front end (it comes out in the `dist/` folder) |
-| `npm run preview` | Runs the `build` version so you can check it before delivery (the server must be running) |
+| `npm run preview` | Runs the `build` version so you can check the production bundle (the server must be running) |
 | `npm test` | Runs the automated API tests (274 tests — on an in-memory MongoDB database) |
 | `npm run typecheck` | Checks the TypeScript types in the server without generating files |
 | `npm run build:server` | Converts the server's `.ts` files to `.js` in the `server-dist/` folder |
@@ -249,7 +249,7 @@ npm test
 The command runs all the tests once and shows the result on the screen —
 the test files run sequentially (`--fileParallelism=false`) because each file
 starts its own in-memory MongoDB instance.
-All the tests must pass (274 tests) before delivery.
+All the tests must pass (274 tests).
 
 ### What do the tests cover?
 
